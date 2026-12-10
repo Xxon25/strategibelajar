@@ -1,30 +1,33 @@
 export const dynamic = 'force-dynamic'
 import Link from 'next/link';
-import { getStudent } from '@/lib/session';
+import { redirect } from 'next/navigation';
+import { getStudent, getGuru, getAdmin } from '@/lib/session';
 import { getSiteContent } from '@/lib/data';
 import Flash from '@/components/Flash';
 
 const DEFAULT: Record<string, string> = {
-  home_title:    'Ruang Strategi Belajar',
+  home_title:    'Study Fit',
   home_subtitle: 'Kenali kebiasaan belajarmu, susun rencana, dan temukan strategi yang paling cocok bersama Guru BK.',
   home_badge1:   'Strategi Belajar',
   home_badge2:   'Tujuan Mingguan',
   home_badge3:   'Manajemen Waktu',
   home_badge4:   'Refleksi Diri',
-  footer_text:   'Ruang Strategi Belajar · Media Layanan Bimbingan Konseling',
+  footer_text:   'Study Fit · Media Layanan Bimbingan Konseling',
 };
 
 export default async function Masuk({ searchParams }: { searchParams: Promise<{ ok?: string }> }) {
   const sp = await searchParams;
-  const [s, content] = await Promise.all([getStudent(), getSiteContent()]);
+
+  // Auto-routing: pengguna yang sudah login langsung diarahkan ke dashboard-nya
+  const [a, g, s] = await Promise.all([getAdmin(), getGuru(), getStudent()]);
+  if (a) redirect('/admin');
+  if (g) redirect('/guru');
+  if (s) redirect('/siswa');
+
+  const content = await getSiteContent();
   const c = { ...DEFAULT, ...content };
 
-  const badges = [
-    [c.home_badge1],
-    [c.home_badge2],
-    [c.home_badge3],
-    [c.home_badge4],
-  ];
+  const badges = [c.home_badge1, c.home_badge2, c.home_badge3, c.home_badge4];
 
   return (
     <div style={{ minHeight: '100dvh', display: 'flex', flexDirection: 'column', background: 'var(--bg)' }}>
@@ -96,7 +99,7 @@ export default async function Masuk({ searchParams }: { searchParams: Promise<{ 
         </p>
 
         <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', justifyContent: 'center', position: 'relative' }}>
-          {badges.map(([label]) => (
+          {badges.map((label) => (
             <span key={label} style={{
               padding: '7px 16px', borderRadius: '99px',
               border: '1px solid rgba(255,255,255,.2)',
@@ -114,75 +117,34 @@ export default async function Masuk({ searchParams }: { searchParams: Promise<{ 
         </svg>
       </div>
 
-      {/* ── LOGIN CARDS ── */}
+      {/* ── SATU PINTU MASUK ── */}
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '48px 24px 64px', gap: '16px' }}>
-        <div style={{ width: '100%', maxWidth: '480px', display: 'flex', flexDirection: 'column', gap: '24px' }}>
+        <div style={{ width: '100%', maxWidth: '440px', display: 'flex', flexDirection: 'column', gap: '24px' }}>
           <div style={{ textAlign: 'center' }}>
             <h2 style={{ fontFamily: 'var(--fd)', fontSize: '22px', fontWeight: 800, color: 'var(--ink2)', margin: '0 0 6px' }}>
-              Pilih cara masuk
+              Satu pintu untuk semua
             </h2>
-            <p style={{ color: 'var(--muted)', fontSize: '14px', margin: 0 }}>Masuk sesuai peranmu untuk memulai.</p>
+            <p style={{ color: 'var(--muted)', fontSize: '14px', margin: 0 }}>
+              Siswa, Guru BK, dan Admin masuk lewat halaman yang sama. Kamu akan diarahkan otomatis sesuai peranmu.
+            </p>
           </div>
 
           <Flash ok={sp.ok} />
 
-          <div className="list">
-            {s ? (
-              <Link className="item" href="/siswa">
-                <span style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-                  <span style={{ width: '48px', height: '48px', borderRadius: '14px', flexShrink: 0, background: 'linear-gradient(135deg,#e8524a,#c73b35)', display: 'grid', placeItems: 'center' }}>
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
-                    </svg>
-                  </span>
-                  <span>
-                    <span className="t">Lanjutkan sebagai {s.nickname}</span>
-                    <span className="d">Kelas {s.class} · perangkat ini</span>
-                  </span>
-                </span>
-                <span className="chip">Siswa</span>
-              </Link>
-            ) : (
-              <Link className="item" href="/daftar">
-                <span style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-                  <span style={{ width: '48px', height: '48px', borderRadius: '14px', flexShrink: 0, background: 'linear-gradient(135deg,#e8524a,#c73b35)', display: 'grid', placeItems: 'center' }}>
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
-                    </svg>
-                  </span>
-                  <span>
-                    <span className="t">Masuk sebagai Siswa</span>
-                    <span className="d">Daftar dengan nama panggilan &amp; kode sekolah</span>
-                  </span>
-                </span>
-                <span className="chip">Siswa</span>
-              </Link>
-            )}
-
-            <Link className="item" href="/guru/masuk">
-              <span style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-                <span style={{ width: '48px', height: '48px', borderRadius: '14px', flexShrink: 0, background: 'linear-gradient(135deg,#0e9f8a,#0a7a68)', display: 'grid', placeItems: 'center' }}>
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
-                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-                  </svg>
-                </span>
-                <span>
-                  <span className="t">Masuk sebagai Guru BK</span>
-                  <span className="d">Khusus guru BK · email &amp; kata sandi</span>
-                </span>
-              </span>
-              <span className="chip warn">Guru</span>
-            </Link>
-          </div>
+          <Link href="/masuk" className="btn" style={{ minHeight: 54, fontSize: 16 }}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/>
+            </svg>
+            Masuk
+          </Link>
 
           <div style={{
-            display: 'flex', gap: '10px', alignItems: 'center',
+            display: 'flex', gap: '10px', alignItems: 'flex-start',
             padding: '14px 18px', borderRadius: 'var(--r)',
             background: 'var(--surface2)', border: '1px solid var(--line)',
           }}>
             <p style={{ fontSize: '12px', color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>
-              Ruang guru dilindungi login. Siswa tidak bisa membuka halaman guru maupun melihat data siswa lain.
+              Siswa cukup nama panggilan &amp; kode sekolah. Guru BK dan Admin memakai email &amp; kata sandi. Ruang guru dilindungi login — siswa tidak bisa membuka halaman guru maupun melihat data siswa lain.
             </p>
           </div>
         </div>

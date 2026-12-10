@@ -112,7 +112,7 @@ export async function newCode(f: FormData) {
   try {
     for (let i = 0; i < 6; i++) {
       const bytes = randomBytes(4);
-      const code = 'RSB-' + Array.from(bytes, (b) => alphabet[b % alphabet.length]).join('');
+      const code = 'SF-' + Array.from(bytes, (b) => alphabet[b % alphabet.length]).join('');
       const { error } = await admin().from('school_codes').insert({ code, owner_id: g.user_id, note });
       if (!error) break;
     }

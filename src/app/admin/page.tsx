@@ -89,14 +89,14 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
   ];
 
   const contentKeys: Array<[string, string, string]> = [
-    ['home_title', 'Judul Halaman Utama', 'Ruang Strategi Belajar'],
+    ['home_title', 'Judul Halaman Utama', 'Study Fit'],
     ['home_subtitle', 'Subjudul / Deskripsi Hero', 'Kenali kebiasaan belajarmu...'],
     ['home_badge1', 'Badge 1', 'Strategi Belajar'],
     ['home_badge2', 'Badge 2', 'Tujuan Mingguan'],
     ['home_badge3', 'Badge 3', 'Manajemen Waktu'],
     ['home_badge4', 'Badge 4', 'Refleksi Diri'],
     ['strategi_intro', 'Intro Halaman Strategi', ''],
-    ['footer_text', 'Teks Footer', 'Ruang Strategi Belajar · Media Layanan BK'],
+    ['footer_text', 'Teks Footer', 'Study Fit · Media Layanan BK'],
   ];
 
   /* ── Reusable blocks ── */
@@ -133,7 +133,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           <div style={{ width: 34, height: 34, borderRadius: 10, background: 'rgba(255,255,255,.15)', display: 'grid', placeItems: 'center', fontSize: 17 }} />
           <div>
-            <b style={{ color: '#fff', display: 'block', lineHeight: 1.1 }}>Panel Super Admin · RSB</b>
+            <b style={{ color: '#fff', display: 'block', lineHeight: 1.1 }}>Study Fit · Panel Super Admin</b>
             <span style={{ fontSize: 11, color: 'rgba(255,255,255,.6)' }}>Kontrol Guru BK, Siswa &amp; Preview View</span>
           </div>
         </div>
@@ -146,6 +146,18 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         </div>
       </div>
 
+      {/* ── Layout: sidebar kiri + konten ── */}
+      <div className="dash">
+      <aside className="side indigo" aria-label="Menu Admin">
+        <b style={{ fontSize: 11, letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--muted)', padding: '0 14px 6px' }}>Menu</b>
+        {tabs.map(([k, label, badge]) => (
+          <Link key={k} href={`/admin?tab=${k}`} prefetch={true} className={tab === k ? 'on' : undefined}>
+            <span>{label}</span>
+            {badge !== undefined && <span className="badge">{badge}</span>}
+          </Link>
+        ))}
+      </aside>
+
       <main className="screen">
         {dbError && (
           <div className="note" style={{ fontFamily: 'monospace', fontSize: 13 }}>
@@ -154,28 +166,6 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           </div>
         )}
         {sp.ok && <div className="note good">Perubahan berhasil disimpan.</div>}
-
-        {/* ── Tabs ── */}
-        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', borderBottom: '2px solid var(--line)', paddingBottom: 12 }}>
-          {tabs.map(([k, label, badge]) => {
-            const on = tab === k;
-            return (
-              <Link key={k} href={`/admin?tab=${k}`} prefetch={true} style={{
-                padding: '9px 16px', borderRadius: 'var(--r)',
-                border: `1.5px solid ${on ? '#4f46e5' : 'var(--line)'}`,
-                background: on ? 'linear-gradient(135deg,#4f46e5,#6366f1)' : 'var(--surface)',
-                color: on ? '#fff' : 'var(--ink2)',
-                fontWeight: 700, fontSize: 13, display: 'flex', alignItems: 'center', gap: 7,
-                boxShadow: on ? '0 4px 12px rgba(79,70,229,.25)' : 'var(--shadow-sm)',
-              }}>
-                <span>{label}</span>
-                {badge !== undefined && (
-                  <span style={{ fontSize: 11, fontWeight: 800, padding: '1px 7px', borderRadius: 99, background: on ? 'rgba(255,255,255,.22)' : 'var(--surface2)', color: on ? '#fff' : 'var(--accent)' }}>{badge}</span>
-                )}
-              </Link>
-            );
-          })}
-        </div>
 
         {/* ════════ OVERVIEW ════════ */}
         {tab === 'overview' && (
@@ -661,6 +651,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           </>
         )}
       </main>
+      </div>
     </div>
   );
 }

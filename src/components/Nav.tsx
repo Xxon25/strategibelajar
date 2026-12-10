@@ -44,10 +44,11 @@ const ITEMS = [
   { href: '/siswa/bantuan', label: 'Bantuan BK', icon: 'bantuan', on: (p: string) => p.startsWith('/siswa/bantuan') },
 ];
 
-export function BottomNav() {
+/* Menu utama siswa — sidebar di sisi kiri */
+export function SideNav() {
   const p = usePathname();
   return (
-    <nav className="bottom" aria-label="Menu utama">
+    <nav className="side" aria-label="Menu utama">
       {ITEMS.map((i) => (
         <Link key={i.href} href={i.href} prefetch={true} aria-current={i.on(p) ? 'page' : undefined}>
           <svg viewBox="0 0 24 24" aria-hidden="true">

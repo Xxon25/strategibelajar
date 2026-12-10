@@ -5,6 +5,7 @@ import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { randomBytes } from 'crypto';
 import { admin } from '@/lib/supabase-admin';
+import { supabaseAuth } from '@/lib/supabase-server';
 import { STUDENT_COOKIE, hash, getStudent, type Student } from '@/lib/session';
 import { CACHE_TAGS, invalidateTags } from '@/lib/cache';
 import { CLASSES, CRISIS, HABIT_IDS, STRATEGY_IDS, QUIZ, isBarrier } from '@/lib/constants';
@@ -42,6 +43,38 @@ async function upsertPlan(id: string, patch: Record<string, unknown>) {
     console.error('[upsertPlan] Supabase error:', error.message);
     throw error;
   }
+}
+
+/* ── Login terpadu: guru BK & admin — auto routing sesuai role ── */
+export async function loginStaff(_: FormState, f: FormData): Promise<FormState> {
+  const email = txt(f, 'email', 200).toLowerCase();
+  const password = String(f.get('password') ?? '');
+  if (!email || !password) return { error: 'Isi email dan kata sandi.' };
+  let role: 'admin' | 'guru' | null = null;
+  try {
+    const sb = await supabaseAuth();
+    const { data, error } = await sb.auth.signInWithPassword({ email, password });
+    if (error || !data.user) return { error: 'Email atau kata sandi salah.' };
+    const uid = data.user.id;
+    const [{ data: adm, error: e1 }, { data: coun, error: e2 }] = await Promise.all([
+      admin().from('admins').select('user_id').eq('user_id', uid).maybeSingle(),
+      admin().from('counselors').select('user_id').eq('user_id', uid).maybeSingle(),
+    ]);
+    if (e1 || e2) {
+      console.error('[loginStaff] Supabase error:', (e1 || e2)?.message);
+      return { error: 'Gagal memverifikasi akun. Coba lagi.' };
+    }
+    if (adm) role = 'admin';
+    else if (coun) role = 'guru';
+    if (!role) {
+      await sb.auth.signOut();
+      return { error: 'Akun ini tidak terdaftar sebagai Guru BK maupun Admin.' };
+    }
+  } catch (err) {
+    console.error('[loginStaff] Unexpected error:', err);
+    return { error: 'Terjadi kesalahan saat masuk. Coba lagi.' };
+  }
+  redirect(role === 'admin' ? '/admin' : '/guru');
 }
 
 export async function registerStudent(_: FormState, f: FormData): Promise<FormState> {

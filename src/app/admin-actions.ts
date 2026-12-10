@@ -48,7 +48,7 @@ export async function logoutAdmin() {
   } catch (err) {
     console.error('[logoutAdmin] Gagal keluar:', err);
   }
-  redirect('/admin/masuk');
+  redirect('/masuk');
 }
 
 /* ── Admin Preview Mode (Lihat View Guru & View Siswa) ── */
@@ -212,7 +212,7 @@ export async function addCounselor(_: FormState, f: FormData): Promise<FormState
     const alphabet = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
     for (let i = 0; i < 6; i++) {
       const bytes = randomBytes(4);
-      const code = 'RSB-' + Array.from(bytes, (b) => alphabet[b % alphabet.length]).join('');
+      const code = 'SF-' + Array.from(bytes, (b) => alphabet[b % alphabet.length]).join('');
       const { error: codeErr } = await sb.from('school_codes').insert({ code, owner_id: authData.user.id, note: `Kode awal — ${school}` });
       if (!codeErr) break;
     }
@@ -256,7 +256,7 @@ export async function adminNewCode(f: FormData) {
   try {
     for (let i = 0; i < 6; i++) {
       const bytes = randomBytes(4);
-      const code = 'RSB-' + Array.from(bytes, (b) => alphabet[b % alphabet.length]).join('');
+      const code = 'SF-' + Array.from(bytes, (b) => alphabet[b % alphabet.length]).join('');
       const { error } = await admin().from('school_codes').insert({ code, owner_id: ownerId, note });
       if (!error) break;
     }

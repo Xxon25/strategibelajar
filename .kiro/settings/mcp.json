@@ -9,7 +9,9 @@
         "SUPABASE_PAT_HERE"
       ],
       "disabled": false,
-      "autoApprove": []
+      "autoApprove": [
+        "execute_sql"
+      ]
     }
   }
 }

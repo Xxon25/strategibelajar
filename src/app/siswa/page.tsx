@@ -71,7 +71,7 @@ export default async function Beranda({ searchParams }: { searchParams: Promise<
         <form action={giveConsent} style={{ display: 'grid', gap: 14 }}>
           <label className="choice" style={{ background: 'var(--tint)', borderColor: 'var(--accent)', borderWidth: 2, padding: '16px 18px' }}>
             <input type="checkbox" name="agree" required />
-            <span style={{ fontWeight: 700, color: 'var(--ink2)' }}>Aku sudah membaca dan setuju menggunakan Ruang Strategi Belajar.</span>
+            <span style={{ fontWeight: 700, color: 'var(--ink2)' }}>Aku sudah membaca dan setuju menggunakan Study Fit.</span>
           </label>
           <Submit>Mulai Perjalanan Belajarku →</Submit>
         </form>

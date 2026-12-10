@@ -193,7 +193,7 @@ export async function requireGuru(): Promise<Guru> {
   const g = await getGuru();
   if (!g) {
     const isStudent = !!(await cookies()).get(STUDENT_COOKIE)?.value;
-    redirect(isStudent ? '/guru/masuk?ditolak=1' : '/guru/masuk');
+    redirect('/masuk' + (isStudent ? '?ditolak=1' : ''));
   }
   return g;
 }
@@ -214,6 +214,6 @@ export const getAdmin = cache(async (): Promise<Admin | null> => {
 
 export async function requireAdmin(): Promise<Admin> {
   const a = await getAdmin();
-  if (!a) redirect('/admin/masuk');
+  if (!a) redirect('/masuk');
   return a;
 }

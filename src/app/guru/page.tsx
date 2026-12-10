@@ -112,7 +112,7 @@ export default async function Guru({ searchParams }: { searchParams: Promise<SP>
               <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
             </svg>
           </div>
-          <span style={{ fontFamily: 'var(--fd)', fontWeight: 800, fontSize: 15, color: 'var(--accent)' }}>Ruang Strategi Belajar</span>
+          <span style={{ fontFamily: 'var(--fd)', fontWeight: 800, fontSize: 15, color: 'var(--accent)' }}>Study Fit</span>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
           <span style={{ fontSize: 13, color: 'var(--muted)', fontWeight: 600 }}>{g.name} · {g.school_name}</span>
@@ -122,11 +122,23 @@ export default async function Guru({ searchParams }: { searchParams: Promise<SP>
         </div>
       </div>
 
+      {/* ── Layout: sidebar kiri + konten ── */}
+      <div className="dash">
+      <aside className="side" aria-label="Menu Guru BK">
+        <b style={{ fontSize: 11, letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--muted)', padding: '0 14px 6px' }}>Menu</b>
+        {tabItems.map(([k, l]) => (
+          <Link key={k} href={`/guru?tab=${k}`} prefetch={true} className={tab === k ? 'on' : undefined}>
+            <span>{l}</span>
+            {k === 'konsul' && baru > 0 && <span className="badge">{baru}</span>}
+          </Link>
+        ))}
+      </aside>
+
       <main className="screen">
         {/* ── Page header ── */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: 12 }}>
           <div>
-            <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '.10em', textTransform: 'uppercase', color: 'var(--accent)', opacity: .8 }}>Ruang Guru BK · {g.school_name}</span>
+            <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '.10em', textTransform: 'uppercase', color: 'var(--accent)', opacity: .8 }}>Study Fit · Ruang Guru BK · {g.school_name}</span>
             <h2 style={{ marginTop: 4 }}>Halo, {g.name}</h2>
           </div>
           {baru > 0 && (
@@ -157,29 +169,6 @@ export default async function Guru({ searchParams }: { searchParams: Promise<SP>
             </div>
           </div>
         ))}
-
-        {/* ── Tab navigation ── */}
-        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', borderBottom: '2px solid var(--line)', paddingBottom: 0 }}>
-          {tabItems.map(([k, l]) => (
-            <Link key={k} href={`/guru?tab=${k}`} prefetch={true} style={{
-              display: 'flex', alignItems: 'center', gap: 6,
-              padding: '10px 20px',
-              borderRadius: 'var(--r) var(--r) 0 0',
-              border: '1.5px solid var(--line)',
-              borderBottom: tab === k ? '2px solid #fff' : '1.5px solid var(--line)',
-              background: tab === k ? '#fff' : 'var(--surface2)',
-              color: tab === k ? 'var(--accent)' : 'var(--muted)',
-              fontWeight: 700, fontSize: 14, textDecoration: 'none',
-              marginBottom: tab === k ? '-2px' : 0,
-              transition: 'color .15s, background .15s',
-            }}>
-              {l}
-              {k === 'konsul' && baru > 0 && (
-                <span style={{ background: 'var(--accent)', color: '#fff', fontSize: 10, fontWeight: 800, padding: '1px 6px', borderRadius: 99, marginLeft: 2 }}>{baru}</span>
-              )}
-            </Link>
-          ))}
-        </div>
 
         {/* ════ TAB: SISWA ════ */}
         {tab === 'siswa' && (
@@ -601,6 +590,7 @@ export default async function Guru({ searchParams }: { searchParams: Promise<SP>
           </>
         )}
       </main>
+      </div>
     </div>
   );
 }

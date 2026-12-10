@@ -19,7 +19,7 @@ const fontBody = Source_Sans_3({
 });
 
 export const metadata: Metadata = {
-  title: 'Ruang Strategi Belajar (RSB)',
+  title: 'Study Fit',
   description: 'Coba strategi belajar yang cocok untukmu. Media layanan bimbingan belajar bagi siswa SMA/MA.',
   robots: { index: false, follow: false },
 };
