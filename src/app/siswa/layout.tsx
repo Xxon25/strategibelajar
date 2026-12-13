@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation';
 import { getStudent } from '@/lib/session';
 import { exitPreview } from '@/app/admin-actions';
 import { SideNav, SubTabs } from '@/components/Nav';
+import StudentLogoutButton from '@/components/StudentLogoutButton';
 
 export default async function SiswaLayout({ children }: { children: React.ReactNode }) {
   const s = await getStudent();
@@ -39,21 +40,21 @@ export default async function SiswaLayout({ children }: { children: React.ReactN
 
       {/* Shell: sidebar kiri + kolom konten */}
       <div className="shell">
-        {s.consent_at && <SideNav />}
+        {s.consent_at && <SideNav showLogout={!s.is_admin_preview} />}
 
         <div className="shell-main">
           {/* Topbar — coral on white */}
           <div className="no-print" style={{
             display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-            gap: 12, height: 64, flexShrink: 0,
-            padding: '0 max(24px, calc((100% - 980px) / 2))',
+            gap: 10, minHeight: 64, flexShrink: 0,
+            padding: '8px max(16px, calc((100% - 980px) / 2))',
             background: 'rgba(255, 255, 255, 0.94)',
             backdropFilter: 'blur(12px)',
             borderBottom: '1px solid var(--line)',
             position: 'sticky', top: 0, zIndex: 10,
             boxShadow: '0 2px 12px rgba(45,26,14,.05)',
           }}>
-            <Link href="/siswa" style={{ display: 'flex', alignItems: 'center', gap: 11, textDecoration: 'none' }}>
+            <Link href="/siswa" style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none', minWidth: 0 }}>
               <div style={{
                 width: 36, height: 36, borderRadius: 11, flexShrink: 0,
                 background: 'var(--grad)', display: 'grid', placeItems: 'center',
@@ -63,21 +64,21 @@ export default async function SiswaLayout({ children }: { children: React.ReactN
                   <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
                 </svg>
               </div>
-              <div>
+              <div style={{ minWidth: 0 }}>
                 <div style={{ fontFamily: 'var(--fd)', fontWeight: 800, fontSize: 15, color: 'var(--ink2)', lineHeight: 1.1 }}>
                   Study Fit
                 </div>
-                <div style={{ fontSize: 11, color: 'var(--muted)', fontWeight: 600 }}>
-                  Ruang Siswa · kode {s.school_code}
+                <div style={{ fontSize: 11, color: 'var(--muted)', fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                  Ruang Siswa · {s.school_code}
                 </div>
               </div>
             </Link>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
               <Link href="/siswa/bantuan" style={{
                 display: 'flex', alignItems: 'center', gap: 8,
                 background: 'var(--tint)', color: 'var(--accent)',
-                padding: '5px 12px 5px 6px', borderRadius: 99,
+                padding: '5px 10px 5px 6px', borderRadius: 99,
                 border: '1.5px solid var(--tint2)',
                 textDecoration: 'none',
                 whiteSpace: 'nowrap',
@@ -100,6 +101,7 @@ export default async function SiswaLayout({ children }: { children: React.ReactN
                   {s.class}
                 </span>
               </Link>
+              {!s.is_admin_preview && <StudentLogoutButton variant="topbar" />}
             </div>
           </div>
 
