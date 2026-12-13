@@ -38,11 +38,11 @@ const DO = ['/siswa/strategi', '/siswa/fokus'];
 const inGroup = (p: string, g: string[]) => g.some((x) => p === x || p.startsWith(x + '/'));
 
 const ITEMS = [
-  { href: '/siswa', label: 'Beranda', icon: 'beranda', on: (p: string) => p === '/siswa' },
-  { href: '/siswa/kebiasaan', label: 'Perencanaan', icon: 'rencana', on: (p: string) => inGroup(p, PLAN) },
-  { href: '/siswa/strategi', label: 'Pelaksanaan', icon: 'strategi', on: (p: string) => inGroup(p, DO) },
-  { href: '/siswa/refleksi', label: 'Refleksi', icon: 'refleksi', on: (p: string) => p.startsWith('/siswa/refleksi') },
-  { href: '/siswa/bantuan', label: 'Bantuan BK', icon: 'bantuan', on: (p: string) => p.startsWith('/siswa/bantuan') },
+  { href: '/siswa', label: 'Beranda', sub: 'Ringkasan progres', icon: 'beranda', on: (p: string) => p === '/siswa' },
+  { href: '/siswa/kebiasaan', label: 'Perencanaan', sub: 'Kebiasaan & jadwal', icon: 'rencana', on: (p: string) => inGroup(p, PLAN) },
+  { href: '/siswa/strategi', label: 'Pelaksanaan', sub: 'Strategi & fokus', icon: 'strategi', on: (p: string) => inGroup(p, DO) },
+  { href: '/siswa/refleksi', label: 'Refleksi', sub: 'Catatan mingguan', icon: 'refleksi', on: (p: string) => p.startsWith('/siswa/refleksi') },
+  { href: '/siswa/bantuan', label: 'Bantuan BK', sub: 'Konsultasi & chat', icon: 'bantuan', on: (p: string) => p.startsWith('/siswa/bantuan') || p.startsWith('/siswa/chat') },
 ];
 
 /* Menu utama siswa — sidebar di sisi kiri */
@@ -50,14 +50,38 @@ export function SideNav({ showLogout = true }: { showLogout?: boolean }) {
   const p = usePathname();
   return (
     <nav className="side" aria-label="Menu utama">
-      {ITEMS.map((i) => (
-        <Link key={i.href} href={i.href} prefetch={true} aria-current={i.on(p) ? 'page' : undefined}>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            {ICON[i.icon]}
+      <div className="side-head">
+        <div className="side-brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z" />
+            <path d="M2 17l10 5 10-5" />
+            <path d="M2 12l10 5 10-5" />
           </svg>
-          <span>{i.label}</span>
-        </Link>
-      ))}
+        </div>
+        <div className="side-head-text">
+          <b>Study Fit</b>
+          <span>Menu Belajar</span>
+        </div>
+      </div>
+
+      <span className="side-label">Navigasi</span>
+
+      <div className="side-list">
+        {ITEMS.map((i) => (
+          <Link key={i.href} href={i.href} prefetch={true} aria-current={i.on(p) ? 'page' : undefined}>
+            <span className="side-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                {ICON[i.icon]}
+              </svg>
+            </span>
+            <span className="side-text">
+              <span>{i.label}</span>
+              <span className="side-sub">{i.sub}</span>
+            </span>
+          </Link>
+        ))}
+      </div>
+
       {showLogout && <StudentLogoutButton variant="sidebar" />}
     </nav>
   );

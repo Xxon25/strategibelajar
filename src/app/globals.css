@@ -254,61 +254,131 @@ label.q,.q { font-weight:700; font-size:14px; display:block; margin-bottom:7px; 
 /* ════════ SIDEBAR NAV (KIRI) ════════ */
 .shell { flex:1; display:flex; align-items:stretch; min-height:0 }
 .shell-main { flex:1; min-width:0; display:flex; flex-direction:column }
+.dash { flex:1; display:flex; align-items:stretch; min-height:0 }
 
-nav.side {
-  position:sticky; top:0; height:100dvh; z-index:10;
-  width:216px; flex-shrink:0;
-  background:var(--surface); border-right:1px solid var(--line);
-  padding:16px 10px; display:flex; flex-direction:column; gap:6px;
-  box-shadow:var(--shadow-sm);
+nav.side, aside.side {
+  width:244px; flex-shrink:0;
+  background:linear-gradient(180deg,#ffffff 0%,#fdfaf7 100%);
+  border-right:1px solid var(--line);
+  padding:16px 12px; display:flex; flex-direction:column; gap:6px;
+  box-shadow:2px 0 16px rgba(45,26,14,.04);
 }
-nav.side a, nav.side button.side-logout {
-  display:flex; align-items:center; gap:12px; width:100%;
-  padding:11px 14px; border-radius:var(--r);
-  font-size:14px; font-weight:700; line-height:1.2;
-  color:var(--muted); text-decoration:none; white-space:nowrap; text-align:left;
-  transition:color .15s,background .15s;
+nav.side { position:sticky; top:0; height:100dvh; z-index:10 }
+aside.side { position:sticky; top:60px; height:calc(100dvh - 60px); z-index:9 }
+
+.side-head {
+  display:flex; align-items:center; gap:10px;
+  padding:4px 8px 14px; margin-bottom:2px;
+  border-bottom:1px solid var(--line);
 }
-nav.side svg { width:21px; height:21px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0 }
-nav.side a[aria-current="page"] { color:var(--accent); background:var(--tint) }
-nav.side a:hover { color:var(--accent); background:var(--tint) }
-.side-logout-form { margin-top:auto; padding-top:8px; border-top:1px solid var(--line) }
+.side-brand-mark {
+  width:34px; height:34px; border-radius:10px; flex-shrink:0;
+  background:var(--grad); display:grid; place-items:center;
+  box-shadow:0 3px 10px rgba(232,82,74,.26);
+}
+.side-head-text { min-width:0; display:flex; flex-direction:column; gap:1px }
+.side-head-text b { font-family:var(--fd); font-size:15px; font-weight:800; color:var(--ink2); line-height:1.15 }
+.side-head-text span { font-size:11px; font-weight:600; color:var(--muted) }
+
+.side-label {
+  display:block; font-size:10px; font-weight:800;
+  letter-spacing:.10em; text-transform:uppercase;
+  color:var(--muted); padding:6px 10px 2px;
+}
+.side-list { display:flex; flex-direction:column; gap:5px }
+
+nav.side a, nav.side button.side-logout, aside.side a {
+  position:relative; display:flex; align-items:center; gap:11px; width:100%;
+  padding:9px 10px; border-radius:14px;
+  border:1.5px solid transparent;
+  font-size:13.5px; font-weight:700; line-height:1.2;
+  color:var(--muted); text-decoration:none; text-align:left;
+  transition:color .16s,background .16s,border-color .16s,transform .14s,box-shadow .16s;
+}
+.side-ico {
+  width:34px; height:34px; border-radius:10px; flex-shrink:0;
+  background:var(--surface2); color:var(--muted);
+  display:grid; place-items:center;
+  transition:background .16s,color .16s,box-shadow .16s;
+}
+.side-ico svg {
+  width:18px; height:18px; stroke:currentColor; fill:none;
+  stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round;
+}
+.side-text { display:flex; flex-direction:column; gap:1px; min-width:0; flex:1 }
+.side-sub { font-size:11px; font-weight:500; color:var(--muted); opacity:.85; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+
+nav.side a:hover, aside.side a:hover {
+  color:var(--ink2); background:var(--surface2); transform:translateX(2px);
+}
+nav.side a:hover .side-ico, aside.side a:hover .side-ico {
+  background:var(--tint); color:var(--accent);
+}
+
+nav.side a[aria-current="page"], aside.side a.on {
+  color:var(--ink2);
+  background:linear-gradient(135deg,#fff5f4 0%,#fff0ef 100%);
+  border-color:var(--tint2);
+  box-shadow:0 4px 12px rgba(232,82,74,.09);
+}
+nav.side a[aria-current="page"] .side-ico, aside.side a.on .side-ico {
+  background:var(--grad); color:#fff;
+  box-shadow:0 3px 10px rgba(232,82,74,.28);
+}
+nav.side a[aria-current="page"] .side-sub, aside.side a.on .side-sub {
+  color:var(--accent); opacity:.85;
+}
+nav.side a[aria-current="page"]::before, aside.side a.on::before {
+  content:""; position:absolute; left:-4px; top:50%; transform:translateY(-50%);
+  width:4px; height:20px; border-radius:99px; background:var(--accent);
+}
+
+/* Indigo theme untuk sidebar Admin */
+aside.side.indigo a:hover { background:#f5f3ff; color:#1e1b4b }
+aside.side.indigo a:hover .side-ico { background:#eef2ff; color:#4f46e5 }
+aside.side.indigo a.on {
+  color:#1e1b4b;
+  background:linear-gradient(135deg,#f5f3ff 0%,#eef2ff 100%);
+  border-color:#c7d2fe;
+  box-shadow:0 4px 12px rgba(79,70,229,.10);
+}
+aside.side.indigo a.on .side-ico {
+  background:linear-gradient(135deg,#4f46e5,#6366f1); color:#fff;
+  box-shadow:0 3px 10px rgba(79,70,229,.28);
+}
+aside.side.indigo a.on .side-sub { color:#4f46e5 }
+aside.side.indigo a.on::before { background:#4f46e5 }
+
+aside.side .badge {
+  font-size:11px; font-weight:800; padding:2px 7px; border-radius:99px;
+  background:var(--accent); color:#fff; margin-left:auto; flex-shrink:0;
+}
+
+.side-logout-form { margin-top:auto; padding-top:10px; border-top:1px solid var(--line) }
 nav.side button.side-logout { color:var(--danger) }
-nav.side button.side-logout:hover:not(:disabled) { background:var(--danger-tint); color:var(--danger) }
+nav.side button.side-logout .side-ico { background:var(--danger-tint); color:var(--danger) }
+nav.side button.side-logout .side-sub { color:var(--muted) }
+nav.side button.side-logout:hover:not(:disabled) {
+  background:var(--danger-tint); border-color:#fecaca; color:var(--danger); transform:translateX(2px);
+}
+nav.side button.side-logout:hover:not(:disabled) .side-ico { background:var(--danger); color:#fff }
 nav.side button.side-logout:disabled { opacity:.6; cursor:not-allowed }
 
-/* Dashboard (guru/admin): wrapper sidebar + konten */
-.dash { flex:1; display:flex; align-items:stretch; min-height:0 }
-aside.side {
-  width:216px; flex-shrink:0;
-  background:var(--surface); border-right:1px solid var(--line);
-  padding:18px 10px; display:flex; flex-direction:column; gap:6px;
-  position:sticky; top:60px; height:calc(100dvh - 60px);
-  box-shadow:var(--shadow-sm);
-}
-aside.side a {
-  display:flex; align-items:center; gap:8px;
-  padding:11px 14px; border-radius:var(--r);
-  font-size:14px; font-weight:700; line-height:1.2;
-  color:var(--muted); text-decoration:none;
-  border:1.5px solid transparent;
-  transition:color .15s,background .15s,border-color .15s;
-}
-aside.side a.on { color:var(--accent); background:var(--tint); border-color:var(--tint2) }
-aside.side a:hover { color:var(--accent); background:var(--tint) }
-aside.side.indigo a.on, aside.side.indigo a:hover { color:#4f46e5; background:#eef2ff; border-color:#c7d2fe }
-aside.side .badge {
-  font-size:11px; font-weight:800; padding:1px 7px; border-radius:99px;
-  background:var(--accent); color:#fff; margin-left:auto;
-}
-
-/* Mobile: sidebar tetap di kiri, jadi rail ringkas berisi ikon/label singkat */
+/* Mobile: sidebar tetap di kiri sebagai rail ikon yang rapi */
 @media (max-width:760px) {
-  nav.side { width:64px; padding:12px 6px }
-  nav.side a, nav.side button.side-logout { flex-direction:column; gap:4px; padding:9px 2px; font-size:9px; text-align:center; white-space:normal }
-  aside.side { width:64px; padding:12px 4px }
-  aside.side a { flex-direction:column; gap:3px; padding:9px 2px; font-size:9.5px; text-align:center; white-space:normal }
-  aside.side .badge { margin-left:0; padding:0 5px }
+  nav.side, aside.side { width:72px; padding:12px 6px; gap:6px }
+  .side-head { justify-content:center; padding:2px 0 12px }
+  .side-head-text, .side-label, .side-sub { display:none }
+  nav.side a, nav.side button.side-logout, aside.side a {
+    flex-direction:column; gap:4px; padding:8px 3px;
+    font-size:9.5px; text-align:center; border-radius:12px;
+  }
+  nav.side a:hover, aside.side a:hover, nav.side button.side-logout:hover:not(:disabled) { transform:none }
+  nav.side a[aria-current="page"]::before, aside.side a.on::before { left:-2px; height:16px; width:3px }
+  aside.side .badge {
+    position:absolute; top:4px; right:6px;
+    margin-left:0; padding:0 5px; font-size:9.5px; line-height:15px;
+  }
 }
 
 /* ════════ DASHBOARD ════════ */

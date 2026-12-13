@@ -63,12 +63,19 @@ export default async function Guru({ searchParams }: { searchParams: Promise<SP>
     { val: (codes ?? []).filter((c) => c.active).length, label: 'Kode aktif', color: '#d4820a', bg: '#fff8ed' },
   ];
 
-  const tabItems: Array<[string, string]> = [
-    ['siswa', 'Siswa'],
-    ['konsul', baru > 0 ? `Konsultasi (${baru})` : 'Konsultasi'],
-    ['kode', 'Kode Sekolah'],
-    ['jadwal', 'Jadwal'],
+  const tabItems: Array<[GuruTab, string, string]> = [
+    ['siswa', 'Siswa', 'Data & refleksi'],
+    ['konsul', 'Konsultasi', 'Jadwal & live chat'],
+    ['kode', 'Kode Sekolah', 'Akses pendaftaran'],
+    ['jadwal', 'Jadwal', 'Slot waktu BK'],
   ];
+
+  const guruIcon = (k: GuruTab) => {
+    if (k === 'siswa') return <><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></>;
+    if (k === 'konsul') return <><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></>;
+    if (k === 'kode') return <><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4" /></>;
+    return <><circle cx="12" cy="12" r="9" /><polyline points="12 7 12 12 15 15" /></>;
+  };
 
   return (
     <div className="app wide">
@@ -125,13 +132,21 @@ export default async function Guru({ searchParams }: { searchParams: Promise<SP>
       {/* ── Layout: sidebar kiri + konten ── */}
       <div className="dash">
       <aside className="side" aria-label="Menu Guru BK">
-        <b style={{ fontSize: 11, letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--muted)', padding: '0 14px 6px' }}>Menu</b>
-        {tabItems.map(([k, l]) => (
-          <Link key={k} href={`/guru?tab=${k}`} prefetch={true} className={tab === k ? 'on' : undefined}>
-            <span>{l}</span>
-            {k === 'konsul' && baru > 0 && <span className="badge">{baru}</span>}
-          </Link>
-        ))}
+        <span className="side-label">Menu Guru BK</span>
+        <div className="side-list">
+          {tabItems.map(([k, l, sub]) => (
+            <Link key={k} href={`/guru?tab=${k}`} prefetch={true} className={tab === k ? 'on' : undefined}>
+              <span className="side-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24">{guruIcon(k)}</svg>
+              </span>
+              <span className="side-text">
+                <span>{l}</span>
+                <span className="side-sub">{sub}</span>
+              </span>
+              {k === 'konsul' && baru > 0 && <span className="badge">{baru}</span>}
+            </Link>
+          ))}
+        </div>
       </aside>
 
       <main className="screen">

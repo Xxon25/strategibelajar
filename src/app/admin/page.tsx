@@ -79,14 +79,23 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     return true;
   });
 
-  const tabs: Array<[AdminTab, string, number | undefined]> = [
-    ['overview', 'Overview', undefined],
-    ['view', 'Lihat View Guru & Murid', undefined],
-    ['guru', 'Guru BK', counselors.length],
-    ['siswa', 'Siswa', students.length],
-    ['konsul', 'Konsultasi & Refleksi', baruCount || undefined],
-    ['konten', 'Edit Konten', undefined],
+  const tabs: Array<[AdminTab, string, string, number | undefined]> = [
+    ['overview', 'Overview', 'Ringkasan sistem', undefined],
+    ['view', 'Lihat View', 'Preview Guru & Murid', undefined],
+    ['guru', 'Guru BK', 'Akun & kode sekolah', counselors.length],
+    ['siswa', 'Siswa', 'Progres belajar', students.length],
+    ['konsul', 'Konsultasi', 'Jadwal & refleksi', baruCount || undefined],
+    ['konten', 'Edit Konten', 'Teks aplikasi', undefined],
   ];
+
+  const adminIcon = (k: AdminTab) => {
+    if (k === 'overview') return <><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></>;
+    if (k === 'view') return <><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" /></>;
+    if (k === 'guru') return <><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></>;
+    if (k === 'siswa') return <><path d="M22 10v6M2 10l10-5 10 5-10 5z" /><path d="M6 12v5c3 3 9 3 12 0v-5" /></>;
+    if (k === 'konsul') return <><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></>;
+    return <><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" /><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" /></>;
+  };
 
   const contentKeys: Array<[string, string, string]> = [
     ['home_title', 'Judul Halaman Utama', 'Study Fit'],
@@ -149,13 +158,21 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       {/* ── Layout: sidebar kiri + konten ── */}
       <div className="dash">
       <aside className="side indigo" aria-label="Menu Admin">
-        <b style={{ fontSize: 11, letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--muted)', padding: '0 14px 6px' }}>Menu</b>
-        {tabs.map(([k, label, badge]) => (
-          <Link key={k} href={`/admin?tab=${k}`} prefetch={true} className={tab === k ? 'on' : undefined}>
-            <span>{label}</span>
-            {badge !== undefined && <span className="badge">{badge}</span>}
-          </Link>
-        ))}
+        <span className="side-label">Super Admin</span>
+        <div className="side-list">
+          {tabs.map(([k, label, sub, badge]) => (
+            <Link key={k} href={`/admin?tab=${k}`} prefetch={true} className={tab === k ? 'on' : undefined}>
+              <span className="side-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24">{adminIcon(k)}</svg>
+              </span>
+              <span className="side-text">
+                <span>{label}</span>
+                <span className="side-sub">{sub}</span>
+              </span>
+              {badge !== undefined && <span className="badge">{badge}</span>}
+            </Link>
+          ))}
+        </div>
       </aside>
 
       <main className="screen">
